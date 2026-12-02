@@ -55,11 +55,25 @@ function splitIntoLetters(title) {
             if (event.animationName === 'letter-in' || event.animationName === 'letter-fade') {
                 letter.classList.add('is-ready');
             }
-            if (event.animationName === 'letter-bob') letter.classList.remove('is-bobbing');
         });
 
+        // the letter always finishes its full lift before dropping, even on a quick pass
+        const LIFT_MS = 150;
+        let liftedAt = 0;
+        let dropTimer;
+
         letter.addEventListener('mouseenter', () => {
-            if (letter.classList.contains('is-ready')) letter.classList.add('is-bobbing');
+            if (!letter.classList.contains('is-ready')) return;
+            clearTimeout(dropTimer);
+            if (!letter.classList.contains('is-lifted')) {
+                liftedAt = performance.now();
+                letter.classList.add('is-lifted');
+            }
+        });
+
+        letter.addEventListener('mouseleave', () => {
+            const wait = Math.max(0, LIFT_MS - (performance.now() - liftedAt));
+            dropTimer = setTimeout(() => letter.classList.remove('is-lifted'), wait);
         });
     });
 }

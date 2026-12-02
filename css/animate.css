@@ -91,19 +91,32 @@
     animation-play-state: paused;
 }
 
+/* the footer title is longer (19 letters before "Let's Connect" fades in), so its stagger is
+   tightened to make the whole animation last as long as the hero title's (0.5s of stagger + 0.8s fade) */
+.footer-title .split-letter {
+    animation-delay: calc(var(--i) * 0.5s / 19);
+}
+
 /* once bobbed in, drop that animation so it doesn't replay after a hover bob */
 .split-letter.is-ready {
     animation: none;
 }
 
-.split-letter.is-bobbing {
-    animation: letter-bob 0.5s ease-in-out;
+/* the hovered letter stays lifted in the air for as long as the cursor is on it */
+/* the drop (base state's transition) keeps the full bouncy overshoot */
+.split-letter.is-ready {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* the lift is smoother */
+.split-letter.is-ready.is-lifted {
+    transform: translateY(-0.12em);
+    transition: transform 0.15s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .split-letter,
-    .title-fade .split-letter,
-    .split-letter.is-bobbing {
+    .title-fade .split-letter {
         animation: none;
     }
 }

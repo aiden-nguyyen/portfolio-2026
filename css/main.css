@@ -5,7 +5,7 @@ html {
 
 /* shared springy curve: overshoots past the end then settles (same feel as the cursor) */
 :root {
-    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --spring: cubic-bezier(0.34, 1.15, 0.64, 1);
 }
 
 /* style guide — color palette */

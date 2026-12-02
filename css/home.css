@@ -206,7 +206,7 @@
     border-top: var(--line);
 }
 
-/* hover: the cell lights up white (like the nav boxes) while the content shrinks */
+/* hover: the cell lights up white (like the nav boxes) while the image enlarges in its frame */
 .home .project-card:hover,
 .home .project-card:focus-visible {
     background-color: #ffffff;
@@ -245,20 +245,14 @@
     opacity: 1;
 }
 
-/* image and text shrink together as one group on hover */
-.home .project-card-inner {
-    transition: transform 0.4s var(--spring);
+/* on hover the image (and hover image/video) slightly enlarges within its frame */
+.home .project-card .project-hover-img {
+    transition: opacity 0.35s ease-in-out, transform 0.6s var(--spring);
 }
 
-.home .project-card:hover .project-card-inner,
-.home .project-card:focus-visible .project-card-inner {
-    transform: scale(0.97);
-}
-
-/* the group shrinks instead, so the image doesn't shrink on its own */
 .home .project-card:hover img,
 .home .project-card:focus-visible img {
-    transform: none;
+    transform: scale(1.02);
 }
 
 .home .project-name,
